@@ -1,5 +1,4 @@
 import {
-  deliverableTemplates,
   jobLevelProfiles,
   jobs,
   levels,
@@ -19,7 +18,6 @@ export function getOptions() {
       "scenario_advice",
       "script_generation",
       "risk_assessment",
-      "deliverable_template",
       "general_consulting"
     ]
   };
@@ -92,15 +90,6 @@ export function findRiskRules(level, signals = []) {
   );
 
   return matched.length > 0 ? matched : byLevel.slice(0, 2);
-}
-
-export function findDeliverableTemplates({ job = "", level = "", templateType = "" }) {
-  return deliverableTemplates.filter((template) => {
-    const levelMatched = !level || template.levels.includes(level);
-    const jobMatched = !job || template.jobs.includes(job) || template.jobs.includes("通用");
-    const typeMatched = !templateType || template.name.includes(templateType) || templateType.includes(template.name);
-    return levelMatched && jobMatched && typeMatched;
-  });
 }
 
 function matchesLevel(item, level) {

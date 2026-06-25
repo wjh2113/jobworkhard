@@ -32,7 +32,6 @@ const featureTitles = {
   scenario_advice: "场景应对（分析 + 行动 + 话术）",
   script_generation: "沟通话术生成",
   risk_assessment: "试用期风险测评",
-  deliverable_template: "成果物模板",
   chat: "智能对话"
 };
 
@@ -109,7 +108,6 @@ function applyFeatureUI() {
     scenario_advice: "描述你遇到的场景、背景和细节",
     script_generation: "沟通背景与目的",
     risk_assessment: "补充说明（可选）",
-    deliverable_template: "想要的模板（如：周报、转正述职、项目推进表）",
     chat: "用一句话描述你的诉求"
   };
   els.messageLabel.textContent = labels[state.feature] || "补充说明";
@@ -155,16 +153,12 @@ async function onSubmit() {
     scenario_advice: "/api/scenario-advice",
     script_generation: "/api/script-generate",
     risk_assessment: "/api/risk-assessment",
-    deliverable_template: "/api/deliverable-template",
     chat: "/api/chat"
   };
 
   if (state.feature === "script_generation") {
     payload.communicationTarget = "";
     payload.tone = "自然";
-  }
-  if (state.feature === "deliverable_template") {
-    payload.templateType = els.message.value.trim();
   }
   if (state.feature === "risk_assessment") {
     payload.signals = [...els.signals.querySelectorAll("input:checked")].map((input) => input.value);
@@ -213,8 +207,7 @@ function render(data) {
     onboarding_plan: renderOnboarding,
     scenario_advice: renderScenario,
     script_generation: renderScript,
-    risk_assessment: renderRisk,
-    deliverable_template: renderDeliverable
+    risk_assessment: renderRisk
   };
 
   const feature = result.feature || state.feature;
@@ -316,18 +309,6 @@ function renderRisk(result) {
     card("未来两周行动", list("", result.next_2_weeks_actions)) +
     scriptCard("建议沟通话术", result.recommended_script) +
     card("持续观察", list("", result.what_to_observe))
-  );
-}
-
-function renderDeliverable(result) {
-  const structure = (result.template_structure || [])
-    .map((item) => `<li><strong>${item.title}：</strong>${item.placeholder || ""}</li>`)
-    .join("");
-
-  return (
-    card(result.template_name || "成果物模板", `<p>${result.usage_scenario || ""}</p>`) +
-    card("模板结构", `<ul>${structure}</ul>`) +
-    card("示例与提示", `<p>${result.example || ""}</p>${list("提示", result.tips)}`)
   );
 }
 

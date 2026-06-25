@@ -1,5 +1,4 @@
 import {
-  findDeliverableTemplates,
   findJobLevelProfile,
   findRiskRules,
   findScenarioKnowledge,
@@ -136,27 +135,6 @@ export function generateRiskAssessment({ job, level, stage = "", signals = [], m
       "反馈是否从模糊变得具体",
       "未来两周是否能形成可展示成果"
     ]
-  };
-}
-
-export function generateDeliverableTemplate({ job, level, templateType = "" }) {
-  const templates = findDeliverableTemplates({ job, level, templateType });
-  const template = templates[0];
-
-  if (!template) {
-    return createError("暂未匹配到对应成果物模板。");
-  }
-
-  return {
-    feature: "deliverable_template",
-    template_name: template.name,
-    usage_scenario: `${job}${level}可用于入职阶段展示工作进展和阶段成果。`,
-    template_structure: template.structure.map((item) => ({
-      title: item,
-      placeholder: `请填写${item}的具体内容`
-    })),
-    example: `建议围绕“目标、动作、结果、风险、下一步”填写 ${template.name}。`,
-    tips: ["内容尽量量化", "问题要配下一步动作", "需要支持的事项要具体"]
   };
 }
 

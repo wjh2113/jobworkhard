@@ -22,8 +22,7 @@ const apiRoutes = {
   "POST /api/onboarding-plan": (body) => runFeature("onboarding_plan", normalizeInput(body)),
   "POST /api/scenario-advice": (body) => runFeature("scenario_advice", normalizeInput(body)),
   "POST /api/script-generate": (body) => runFeature("script_generation", normalizeInput(body)),
-  "POST /api/risk-assessment": (body) => runFeature("risk_assessment", normalizeInput(body)),
-  "POST /api/deliverable-template": (body) => runFeature("deliverable_template", normalizeInput(body))
+  "POST /api/risk-assessment": (body) => runFeature("risk_assessment", normalizeInput(body))
 };
 
 const server = createServer(async (request, response) => {

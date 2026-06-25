@@ -1,6 +1,5 @@
 import { isCozeEnabled, runCozeWorkflow } from "./cozeClient.js";
 import {
-  generateDeliverableTemplate,
   generateGeneralConsulting,
   generateOnboardingPlan,
   generateRiskAssessment,
@@ -13,7 +12,6 @@ const localGenerators = {
   scenario_advice: generateScenarioAdvice,
   script_generation: generateScript,
   risk_assessment: generateRiskAssessment,
-  deliverable_template: generateDeliverableTemplate,
   general_consulting: generateGeneralConsulting
 };
 

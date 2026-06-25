@@ -9,10 +9,10 @@
 - 网页前端：浏览器内选择岗位、层级、阶段，按功能查看结构化结果，话术一键复制
 - PWA：可安装到安卓/桌面，独立窗口运行，界面壳离线可用
 - 场景应对：先分析场景/背景/动机，再给出行动应对 + 话术应对（已合并原「话术生成」）
-- 意图识别：入职计划、场景应对、话术生成、试用期风险、成果物模板
+- 意图识别：入职计划、场景应对、话术生成、试用期风险
 - 岗位层级画像：销售、运营、产品经理、程序员、人事、项目经理
 - 层级：职员、经理
-- 本地知识库：场景、话术、风险规则、成果物模板
+- 本地知识库：场景、话术、风险规则
 - Coze 接入：按功能可配置 workflow，带本地兜底
 - API 输出 JSON，方便前端渲染
 
@@ -115,18 +115,6 @@ curl -X POST http://localhost:3000/api/risk-assessment \
   }'
 ```
 
-### 成果物模板
-
-```bash
-curl -X POST http://localhost:3000/api/deliverable-template \
-  -H "Content-Type: application/json" \
-  -d '{
-    "job": "项目经理",
-    "level": "职员",
-    "templateType": "项目推进表"
-  }'
-```
-
 ## 接入 Coze
 
 接入层已经写好，不用改业务代码，只需配置环境变量。
@@ -147,7 +135,6 @@ node --env-file=.env src/server.js
 | 场景应对 | `COZE_WORKFLOW_SCENARIO` |
 | 话术生成 | `COZE_WORKFLOW_SCRIPT` |
 | 风险测评 | `COZE_WORKFLOW_RISK` |
-| 成果物模板 | `COZE_WORKFLOW_DELIVERABLE` |
 
 调用 Coze 时传入的参数（`parameters`）包含：
 
@@ -219,7 +206,7 @@ src/services/
   cozeClient.js    Coze 工作流调用封装
   orchestrator.js  优先 Coze、失败回退本地
 src/data/
-  knowledge.js     岗位画像、场景、话术、风险规则、成果物模板
+  knowledge.js     岗位画像、场景、话术、风险规则
 ```
 
 返回结果中的 `source` 字段说明数据来源：`local`（本地规则）、`coze`（Coze 工作流）、`local_fallback`（Coze 失败回退本地）。

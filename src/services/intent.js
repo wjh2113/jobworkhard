@@ -8,10 +8,6 @@ const intentRules = [
     keywords: ["转正", "风险", "被辞退", "不满意", "试用期", "能不能留下"]
   },
   {
-    intent: "deliverable_template",
-    keywords: ["模板", "周报", "述职", "复盘", "计划表", "报告"]
-  },
-  {
     intent: "onboarding_plan",
     keywords: ["怎么做", "计划", "90天", "30天", "60天", "入职", "第一个月"]
   },
@@ -110,7 +106,6 @@ function getMissingFields(intent, fields) {
     scenario_advice: ["job", "level"],
     script_generation: ["communicationTarget"],
     risk_assessment: ["job", "level"],
-    deliverable_template: ["job", "level"],
     general_consulting: []
   };
 

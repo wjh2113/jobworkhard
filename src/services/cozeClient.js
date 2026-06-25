@@ -10,8 +10,7 @@ export function getCozeConfig() {
       onboarding_plan: process.env.COZE_WORKFLOW_ONBOARDING || "",
       scenario_advice: process.env.COZE_WORKFLOW_SCENARIO || "",
       script_generation: process.env.COZE_WORKFLOW_SCRIPT || "",
-      risk_assessment: process.env.COZE_WORKFLOW_RISK || "",
-      deliverable_template: process.env.COZE_WORKFLOW_DELIVERABLE || ""
+      risk_assessment: process.env.COZE_WORKFLOW_RISK || ""
     }
   };
 }
