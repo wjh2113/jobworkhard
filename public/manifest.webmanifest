@@ -1,0 +1,20 @@
+{
+  "name": "岗位入职应对助手",
+  "short_name": "入职助手",
+  "description": "基于岗位、层级和入职阶段的职场入职应对工具",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1221",
+  "theme_color": "#0f1221",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>岗位入职应对助手</title>
+    <meta name="description" content="基于岗位、层级和入职阶段的职场入职应对工具" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0f1221" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="入职助手" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">职</span>
+        <div>
+          <h1>岗位入职应对助手</h1>
+          <p>基于岗位 · 层级 · 入职阶段，给出可执行的前 90 天建议</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="install-btn" class="install-btn hidden">安装应用</button>
+        <span id="source-badge" class="badge">本地规则</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel profile-panel">
+        <h2>我的画像</h2>
+
+        <label class="field">
+          <span>岗位</span>
+          <select id="job"></select>
+        </label>
+
+        <label class="field">
+          <span>层级</span>
+          <select id="level"></select>
+        </label>
+
+        <label class="field">
+          <span>入职阶段</span>
+          <select id="stage"></select>
+        </label>
+
+        <nav class="tabs" id="tabs">
+          <button class="tab active" data-feature="onboarding_plan">入职计划</button>
+          <button class="tab" data-feature="scenario_advice">场景应对</button>
+          <button class="tab" data-feature="risk_assessment">风险测评</button>
+          <button class="tab" data-feature="deliverable_template">成果物模板</button>
+          <button class="tab" data-feature="chat">智能对话</button>
+        </nav>
+
+        <div class="field" id="message-field">
+          <span id="message-label">补充说明</span>
+          <textarea id="message" rows="4" placeholder="描述你的具体情况，例如：领导让我自己找客户，但我不知道从哪开始"></textarea>
+        </div>
+
+        <div class="field hidden" id="scenario-suggestions-field">
+          <span>开局防输预判</span>
+          <div class="scenario-suggestions" id="scenario-suggestions"></div>
+        </div>
+
+        <div class="field hidden" id="signals-field">
+          <span>试用期风险信号（可多选）</span>
+          <div class="checks" id="signals"></div>
+        </div>
+
+        <button class="primary" id="submit">生成建议</button>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="result-header">
+          <h2 id="result-title">建议结果</h2>
+          <span id="result-meta" class="meta"></span>
+        </div>
+        <div id="result" class="result">
+          <p class="placeholder">选择左侧岗位与功能后，点击「生成建议」。</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js").catch(() => {});
+        });
+      }
+
+      let deferredPrompt = null;
+      const installBtn = document.getElementById("install-btn");
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        deferredPrompt = event;
+        installBtn.classList.remove("hidden");
+      });
+      installBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.classList.add("hidden");
+      });
+      window.addEventListener("appinstalled", () => installBtn.classList.add("hidden"));
+    </script>
+  </body>
+</html>
