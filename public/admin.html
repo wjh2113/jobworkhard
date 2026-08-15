@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>后台管理 - 岗位入职应对助手</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/admin.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">管</span>
+        <div>
+          <h1>后台管理</h1>
+          <p>管理场景库、风险规则和后续 Coze 知识输入</p>
+        </div>
+      </div>
+      <a class="admin-link" href="/">返回前台</a>
+    </header>
+
+    <main class="admin-layout">
+      <section class="panel">
+        <h2>数据概览</h2>
+        <div class="stats" id="stats"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">
+          <h2>场景库</h2>
+          <button class="secondary" id="new-scenario">新增场景</button>
+        </div>
+        <div class="admin-grid">
+          <form class="admin-form" id="scenario-form">
+            <input type="hidden" id="scenario-id" />
+            <label class="field">
+              <span>场景名称</span>
+              <input id="scenario-name" placeholder="例如：领导故意为难" required />
+            </label>
+            <div class="two-col">
+              <label class="field">
+                <span>适用层级（逗号或换行）</span>
+                <textarea id="scenario-levels" rows="2" placeholder="职员, 经理"></textarea>
+              </label>
+              <label class="field">
+                <span>适用岗位（逗号或换行）</span>
+                <textarea id="scenario-jobs" rows="2" placeholder="通用"></textarea>
+              </label>
+            </div>
+            <label class="field">
+              <span>关键词</span>
+              <textarea id="scenario-keywords" rows="2" placeholder="故意为难, 刁难, 针对我"></textarea>
+            </label>
+            <label class="field">
+              <span>场景判断</span>
+              <textarea id="scenario-analysis" rows="3" required></textarea>
+            </label>
+            <label class="field">
+              <span>可能背景</span>
+              <textarea id="scenario-background" rows="3"></textarea>
+            </label>
+            <label class="field">
+              <span>对方动机</span>
+              <textarea id="scenario-motivation" rows="3"></textarea>
+            </label>
+            <label class="field">
+              <span>行动应对（每行一条）</span>
+              <textarea id="scenario-actions" rows="4"></textarea>
+            </label>
+            <label class="field">
+              <span>话术应对（每行一条）</span>
+              <textarea id="scenario-scripts" rows="4"></textarea>
+            </label>
+            <label class="field">
+              <span>错误做法（每行一条）</span>
+              <textarea id="scenario-wrong-actions" rows="3"></textarea>
+            </label>
+            <div class="two-col">
+              <label class="field">
+                <span>风险等级</span>
+                <select id="scenario-risk-level">
+                  <option>低</option>
+                  <option selected>中</option>
+                  <option>高</option>
+                </select>
+              </label>
+              <label class="field inline-check">
+                <input id="scenario-enabled" type="checkbox" checked />
+                <span>启用</span>
+              </label>
+            </div>
+            <label class="field">
+              <span>后续跟进（每行一条）</span>
+              <textarea id="scenario-followups" rows="3"></textarea>
+            </label>
+            <button class="primary" type="submit">保存场景</button>
+          </form>
+          <div class="admin-list" id="scenario-list"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">
+          <h2>风险规则</h2>
+          <button class="secondary" id="new-risk-rule">新增规则</button>
+        </div>
+        <div class="admin-grid">
+          <form class="admin-form" id="risk-rule-form">
+            <input type="hidden" id="risk-rule-id" />
+            <div class="two-col">
+              <label class="field">
+                <span>层级</span>
+                <select id="risk-rule-level">
+                  <option>职员</option>
+                  <option>经理</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>分数</span>
+                <input id="risk-rule-score" type="number" min="0" max="100" value="20" />
+              </label>
+            </div>
+            <label class="field">
+              <span>风险信号</span>
+              <input id="risk-rule-signal" placeholder="例如：不清楚转正标准" required />
+            </label>
+            <label class="field">
+              <span>风险等级</span>
+              <select id="risk-rule-risk-level">
+                <option>低</option>
+                <option selected>中</option>
+                <option>高</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>原因</span>
+              <textarea id="risk-rule-reason" rows="3" required></textarea>
+            </label>
+            <label class="field">
+              <span>建议动作（每行一条）</span>
+              <textarea id="risk-rule-actions" rows="4"></textarea>
+            </label>
+            <label class="field inline-check">
+              <input id="risk-rule-enabled" type="checkbox" checked />
+              <span>启用</span>
+            </label>
+            <button class="primary" type="submit">保存规则</button>
+          </form>
+          <div class="admin-list" id="risk-rule-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/admin.js"></script>
+  </body>
+</html>

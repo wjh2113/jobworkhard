@@ -1,12 +1,14 @@
 import {
-  jobLevelProfiles,
   jobs,
   levels,
-  riskRules,
-  scenarios,
-  scriptTemplates,
   stages
 } from "../data/knowledge.js";
+import {
+  listJobLevelProfiles,
+  listRiskRules,
+  listScenarios,
+  listScriptTemplates
+} from "./database.js";
 
 export function getOptions() {
   return {
@@ -24,6 +26,7 @@ export function getOptions() {
 }
 
 export function findJobLevelProfile(job, level) {
+  const jobLevelProfiles = listJobLevelProfiles();
   return (
     jobLevelProfiles.find((profile) => profile.job === job && profile.level === level) ||
     jobLevelProfiles.find((profile) => profile.level === level) ||
@@ -33,6 +36,7 @@ export function findJobLevelProfile(job, level) {
 
 export function findScenarioKnowledge({ scenario = "", job = "", level = "" }) {
   const text = String(scenario || "");
+  const scenarios = listScenarios();
 
   const exact = scenarios.find(
     (item) => item.name === scenario && matchesLevel(item, level) && matchesJob(item, job)
@@ -68,6 +72,7 @@ function scoreScenario(item, text) {
 }
 
 export function findScriptTemplates({ level = "", target = "", tone = "" }) {
+  const scriptTemplates = listScriptTemplates();
   const matched = scriptTemplates.filter((item) => {
     const levelMatched = !level || item.level === level;
     const targetMatched = !target || item.target === target;
@@ -80,6 +85,7 @@ export function findScriptTemplates({ level = "", target = "", tone = "" }) {
 }
 
 export function findRiskRules(level, signals = []) {
+  const riskRules = listRiskRules();
   const normalizedSignals = signals.filter(Boolean);
   const byLevel = riskRules.filter((rule) => rule.level === level);
 

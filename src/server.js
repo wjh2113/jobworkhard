@@ -6,8 +6,17 @@ import { dirname, extname, join, normalize } from "node:path";
 import { detectIntent } from "./services/intent.js";
 import { getOptions } from "./services/knowledge.js";
 import { runFeature } from "./services/orchestrator.js";
+import {
+  adminListRiskRules,
+  adminListScenarios,
+  deleteRiskRule,
+  deleteScenario,
+  getDb,
+  upsertRiskRule,
+  upsertScenario
+} from "./services/database.js";
 
-const port = Number(process.env.PORT || 3000);
+const port = Number(process.env.PORT || 3300);
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const publicDir = join(__dirname, "..", "public");
 
@@ -17,6 +26,11 @@ const apiRoutes = {
     service: "jobworkhard-mvp",
     version: "0.2.0"
   }),
+  "GET /api/admin/summary": () => getAdminSummary(),
+  "GET /api/admin/scenarios": () => ({ items: adminListScenarios() }),
+  "POST /api/admin/scenarios": (body) => upsertScenario(body),
+  "GET /api/admin/risk-rules": () => ({ items: adminListRiskRules() }),
+  "POST /api/admin/risk-rules": (body) => upsertRiskRule(body),
   "GET /api/knowledge/options": () => getOptions(),
   "POST /api/chat": handleChat,
   "POST /api/onboarding-plan": (body) => runFeature("onboarding_plan", normalizeInput(body)),
@@ -49,6 +63,20 @@ const server = createServer(async (request, response) => {
         message: error.message || "Internal server error"
       });
     }
+    return;
+  }
+
+  try {
+    const adminResult = await handleDynamicAdminRoute(request, url);
+    if (adminResult.handled) {
+      sendJson(response, adminResult.statusCode, adminResult.payload);
+      return;
+    }
+  } catch (error) {
+    sendJson(response, 400, {
+      error: true,
+      message: error.message || "Admin request failed"
+    });
     return;
   }
 
@@ -93,6 +121,54 @@ async function handleChat(body) {
   return {
     intent: intentResult,
     result
+  };
+}
+
+async function handleDynamicAdminRoute(request, url) {
+  const scenarioMatch = url.pathname.match(/^\/api\/admin\/scenarios\/(\d+)$/);
+  if (scenarioMatch && request.method === "PUT") {
+    const body = await readJsonBody(request);
+    return {
+      handled: true,
+      statusCode: 200,
+      payload: upsertScenario({ ...body, id: Number(scenarioMatch[1]) })
+    };
+  }
+  if (scenarioMatch && request.method === "DELETE") {
+    return {
+      handled: true,
+      statusCode: 200,
+      payload: deleteScenario(Number(scenarioMatch[1]))
+    };
+  }
+
+  const riskRuleMatch = url.pathname.match(/^\/api\/admin\/risk-rules\/(\d+)$/);
+  if (riskRuleMatch && request.method === "PUT") {
+    const body = await readJsonBody(request);
+    return {
+      handled: true,
+      statusCode: 200,
+      payload: upsertRiskRule({ ...body, id: Number(riskRuleMatch[1]) })
+    };
+  }
+  if (riskRuleMatch && request.method === "DELETE") {
+    return {
+      handled: true,
+      statusCode: 200,
+      payload: deleteRiskRule(Number(riskRuleMatch[1]))
+    };
+  }
+
+  return { handled: false };
+}
+
+function getAdminSummary() {
+  const db = getDb();
+  return {
+    scenarios: db.prepare("SELECT COUNT(*) AS count FROM scenarios").get().count,
+    riskRules: db.prepare("SELECT COUNT(*) AS count FROM risk_rules").get().count,
+    jobLevelProfiles: db.prepare("SELECT COUNT(*) AS count FROM job_level_profiles").get().count,
+    scriptTemplates: db.prepare("SELECT COUNT(*) AS count FROM script_templates").get().count
   };
 }
 
@@ -171,6 +247,6 @@ function sendJson(response, statusCode, payload) {
 
 function setCorsHeaders(response) {
   response.setHeader("Access-Control-Allow-Origin", "*");
-  response.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
+  response.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,OPTIONS");
   response.setHeader("Access-Control-Allow-Headers", "Content-Type,Authorization");
 }

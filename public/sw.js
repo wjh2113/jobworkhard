@@ -1,9 +1,12 @@
-const CACHE_NAME = "jobworkhard-shell-v5";
+const CACHE_NAME = "jobworkhard-shell-v14";
 const SHELL_ASSETS = [
   "/",
   "/index.html",
   "/styles.css",
   "/app.js",
+  "/admin.html",
+  "/admin.css",
+  "/admin.js",
   "/icon.svg",
   "/manifest.webmanifest"
 ];

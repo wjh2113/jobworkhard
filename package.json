@@ -8,6 +8,6 @@
     "start": "node src/server.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.5"
   }
 }

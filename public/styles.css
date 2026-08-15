@@ -69,6 +69,9 @@ body {
 }
 
 .install-btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   padding: 7px 14px;
   border-radius: 999px;
   border: 1px solid var(--primary);

@@ -3,6 +3,7 @@ dist/
 build/
 .cache/
 coverage/
+data/
 
 .env
 .env.local
